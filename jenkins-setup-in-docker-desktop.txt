@@ -1,0 +1,65 @@
+Step 1: Pull and run Jenkins container
+--> docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
+--> docker ps
+
+Step 2: Open Jenkins in browser
+--> http://localhost:8080
+
+Step 3: Get initial admin password
+--> docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+
+Step 4: Install suggested plugins
+--> choose --> Install Suggested Plugins
+
+Step 5: Create Jenkins admin user
+--> Enter:
+    Username
+    Password
+    Name
+    Email
+--> Example:
+    Username: admin
+    Password: ********
+    Email: yourmail@gmail.com
+
+
+==============================================
+
+For your goal (Angular → SonarQube → Jenkins → Docker → Kubernetes/OpenShift deployment), next install:
+
+1. Click ⚙️ (gear icon) near the top-right corner (next to search 🔍)
+2. It opens Manage Jenkins / System Configuration
+3. Then click:
+   Plugins
+
+Jenkins ✅
+Git plugin
+NodeJS plugin
+Docker plugin
+SonarQube plugin
+Kubernetes/OpenShift plugin
+
+Then create CI/CD pipelines.
+
+
+Docker Desktop
+      ↓
+Run Jenkins Container
+      ↓
+Open Jenkins (localhost:8080)
+      ↓
+Login as Admin
+      ↓
+Manage Jenkins
+      ↓
+Plugins
+      ↓
+Available Plugins
+      ↓
+Search Plugin Name
+      ↓
+Install
+      ↓
+Restart Jenkins (if needed)
+      ↓
+Use Plugin in Pipeline
